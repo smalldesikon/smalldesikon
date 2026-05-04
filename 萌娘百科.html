@@ -3,151 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>公益直装</title>
+    <title>网盘引导 - 司空收集</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
         }
 
         body {
             min-height: 100vh;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        .container {
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(57, 106, 255, 0.1), transparent 70%);
+            animation: glow 8s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes glow {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .title-box {
             text-align: center;
-            padding: 40px;
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease;
         }
 
-        .title {
-            color: white;
+        .main-title {
+            font-size: 60px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 15px #396aff, 0 0 30px #396aff;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
             font-size: 24px;
-            margin-bottom: 30px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            color: #a8bfff;
+            text-shadow: 0 0 10px #396aff;
+            letter-spacing: 4px;
         }
 
-        .copy-btn {
-            background: white;
-            color: #667eea;
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            width: 100%;
+            max-width: 480px;
+            animation: fadeIn 2s ease;
+        }
+
+        /* 并排按钮行 */
+        .btn-row {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+        .btn-row .cool-btn {
+            flex: 1;
+        }
+
+        .cool-btn {
+            padding: 18px 30px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(90deg, #396aff, #00c6ff);
             border: none;
-            padding: 16px 48px;
-            font-size: 18px;
-            font-weight: 600;
             border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(57, 106, 255, 0.4);
             transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 2px;
             position: relative;
             overflow: hidden;
         }
 
-        .copy-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        .cool-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
         }
 
-        .copy-btn:active {
-            transform: translateY(0);
+        .cool-btn:hover::before {
+            left: 100%;
         }
 
-        .copy-btn.success {
-            background: #4caf50;
-            color: white;
+        .cool-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(57, 106, 255, 0.6);
+            background: linear-gradient(90deg, #00c6ff, #396aff);
         }
 
-        .copy-btn.success::after {
-            content: "✓ 已复制";
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        .copy-btn.success span {
-            display: none;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 50px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 14px;
-            opacity: 0;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        .footer {
-            margin-top: 30px;
-            color: rgba(255,255,255,0.7);
-            font-size: 12px;
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 38px;
+                letter-spacing: 4px;
+            }
+            .sub-title {
+                font-size: 18px;
+            }
+            .cool-btn {
+                font-size: 16px;
+                padding: 16px 10px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1 class="title">公益直装</h1>
-        <button class="copy-btn" id="copyBtn" onclick="copyText()">
-            <span>复制联系方式</span>
-        </button>
-        <div class="footer">点击按钮复制：公益直装@mhyllyt</div>
+    <div class="title-box">
+        <h1 class="main-title">网盘引导</h1>
+        <p class="sub-title">司空收集</p>
     </div>
-    
-    <div class="toast" id="toast">已复制到剪贴板</div>
 
-    <script>
-        function copyText() {
-            const textToCopy = "公益直装@mhyllyt";
-            const btn = document.getElementById('copyBtn');
-            const toast = document.getElementById('toast');
-
-            // 复制到剪贴板
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(textToCopy).then(() => showSuccess());
-            } else {
-                // 降级方案
-                const textArea = document.createElement("textarea");
-                textArea.value = textToCopy;
-                textArea.style.position = "fixed";
-                textArea.style.left = "-9999px";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                    document.execCommand('copy');
-                    showSuccess();
-                } catch (err) {
-                    console.error('复制失败:', err);
-                }
-                document.body.removeChild(textArea);
-            }
-
-            function showSuccess() {
-                // 按钮状态变化
-                btn.classList.add('success');
-                
-                // 显示提示
-                toast.classList.add('show');
-                
-                // 2秒后恢复
-                setTimeout(() => {
-                    btn.classList.remove('success');
-                    toast.classList.remove('show');
-                }, 2000);
-            }
-        }
-    </script>
+    <div class="btn-container">
+        <a href="https://1811873264.share.123pan.cn/123pan/JTGDVv-QtYKv" class="cool-btn" target="_blank">七夕网盘</a>
+        <a href="http://mh.m88d.cn" class="cool-btn" target="_blank">明帝官网</a>
+        <a href="http://六花.cn" class="cool-btn" target="_blank">六花官网</a>
+        <!-- QQ直登号 和 老版QQ 并排一行 -->
+        <div class="btn-row">
+            <a href="https://new.818fka.com/shop/D4085CQ8" class="cool-btn" target="_blank">QQ直登号</a>
+            <a href="https1828105354.share.123865.com/123pan/4UWUjv-eCAr3" class="cool-btn" target="_blank">老版QQ</a>
+        </div>
+    </div>
 </body>
 </html>
